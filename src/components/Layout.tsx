@@ -13,7 +13,7 @@ export default function Layout() {
       <Navbar onMenuClick={() => setSidebarOpen(true)} />
       <div className="flex pt-14">
         <Sidebar />
-        <main className="flex-1 p-4 md:p-6 max-w-3xl mx-auto w-full pb-20 md:pb-6 page-enter">
+        <main className="flex-1 p-4 md:p-6 max-w-4xl mx-auto w-full pb-20 md:pb-6 page-enter">
           <Outlet />
         </main>
       </div>

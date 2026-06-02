@@ -15,6 +15,7 @@ export default function Practice() {
   const { addItem } = useWrongBook();
   const [filter, setFilter] = useState<PracticeCategory | '全部'>('全部');
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expandAll, setExpandAll] = useState(false);
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [revealedIds, setRevealedIds] = useState<Set<string>>(new Set());
 
@@ -31,7 +32,12 @@ export default function Practice() {
   };
 
   const handleExpand = (id: string) => {
-    setExpandedId(expandedId === id ? null : id);
+    if (expandAll) {
+      setExpandAll(false);
+      setExpandedId(id);
+    } else {
+      setExpandedId(expandedId === id ? null : id);
+    }
   };
 
   return (
@@ -49,34 +55,44 @@ export default function Practice() {
         </div>
       </div>
 
-      <div className="flex gap-2 flex-wrap">
+      <div className="flex gap-2 flex-wrap items-center justify-between">
+        <div className="flex gap-2 flex-wrap">
+          <button
+            onClick={() => { setFilter('全部'); setExpandedId(null); }}
+            className={`text-sm px-3 py-1.5 rounded-lg border cursor-pointer transition-colors font-terminal ${
+              filter === '全部' ? 'bg-neon-cyan text-black border-neon-cyan' : 'bg-cyber-surface text-text border-cyber-border hover:border-neon-cyan/50'
+            }`}
+          >
+            全部 ({practiceQuestions.length})
+          </button>
+          {categories.map((cat) => {
+            const count = practiceQuestions.filter((q) => q.category === cat).length;
+            return (
+              <button
+                key={cat}
+                onClick={() => { setFilter(cat); setExpandedId(null); }}
+                className={`text-sm px-3 py-1.5 rounded-lg border cursor-pointer transition-colors font-terminal ${
+                  filter === cat ? 'bg-neon-cyan text-black border-neon-cyan' : 'bg-cyber-surface text-text border-cyber-border hover:border-neon-cyan/50'
+                }`}
+              >
+                {cat} ({count})
+              </button>
+            );
+          })}
+        </div>
         <button
-          onClick={() => { setFilter('全部'); setExpandedId(null); }}
+          onClick={() => { setExpandAll(!expandAll); setExpandedId(null); }}
           className={`text-sm px-3 py-1.5 rounded-lg border cursor-pointer transition-colors font-terminal ${
-            filter === '全部' ? 'bg-neon-cyan text-black border-neon-cyan' : 'bg-cyber-surface text-text border-cyber-border hover:border-neon-cyan/50'
+            expandAll ? 'bg-neon-magenta text-white border-neon-magenta' : 'bg-cyber-surface text-text-secondary border-cyber-border hover:border-neon-cyan/50'
           }`}
         >
-          全部 ({practiceQuestions.length})
+          {expandAll ? '收起全部 ▲' : '展开全部 ▼'}
         </button>
-        {categories.map((cat) => {
-          const count = practiceQuestions.filter((q) => q.category === cat).length;
-          return (
-            <button
-              key={cat}
-              onClick={() => { setFilter(cat); setExpandedId(null); }}
-              className={`text-sm px-3 py-1.5 rounded-lg border cursor-pointer transition-colors font-terminal ${
-                filter === cat ? 'bg-neon-cyan text-black border-neon-cyan' : 'bg-cyber-surface text-text border-cyber-border hover:border-neon-cyan/50'
-              }`}
-            >
-              {cat} ({count})
-            </button>
-          );
-        })}
       </div>
 
       <div className="space-y-4">
         {filtered.map((q) => {
-          const isExpanded = expandedId === q.id;
+          const isExpanded = expandAll || expandedId === q.id;
           const inputVal = inputs[q.id] ?? '';
           const isRevealed = revealedIds.has(q.id);
 
@@ -93,7 +109,7 @@ export default function Practice() {
                       <span className="text-xs text-text-muted bg-cyber-border px-2 py-0.5 rounded font-terminal">{q.category}</span>
                       <span className="text-xs text-neon-cyan bg-neon-cyan-dim px-2 py-0.5 rounded font-terminal">{typeLabels[q.type]}</span>
                     </div>
-                    <p className="text-sm font-medium text-text line-clamp-2">{q.question}</p>
+                    <p className="text-sm font-medium text-text">{q.question}</p>
                   </div>
                   <MasteryBadge level={getLevel(q.id)} />
                 </div>
