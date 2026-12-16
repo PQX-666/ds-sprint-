@@ -22,7 +22,7 @@ export default function Onboarding() {
       {/* 个人介绍 */}
       <div className="bg-neon-cyan-dim border border-neon-cyan/30 rounded-2xl p-6 space-y-3 text-sm">
         <p className="text-neon-cyan font-terminal text-base font-semibold">
-          &gt; 大家好，我叫彭启轩。
+          &gt; 大家好，我叫辰轩。
         </p>
         <p>
           这是我结合 AI 编程设计的高效数据结构期末复习网页 App。
@@ -157,7 +157,7 @@ export default function Onboarding() {
               开始学习 →
             </button>
           </div>
-          <p className="text-xs text-text-muted font-terminal mb-6">&gt; author: 彭启轩</p>
+          <p className="text-xs text-text-muted font-terminal mb-6">&gt; author: 辰轩</p>
           {content}
           <div className="mt-6 text-center">
             <button
@@ -178,7 +178,7 @@ export default function Onboarding() {
         <h1 className="heading-xl text-text font-terminal">
           <span className="gradient-cyber-text"># 使用说明</span>
         </h1>
-        <p className="text-text-muted text-sm mt-1 font-terminal">&gt; author: 彭启轩</p>
+        <p className="text-text-muted text-sm mt-1 font-terminal">&gt; author: 辰轩</p>
       </div>
       {content}
     </div>

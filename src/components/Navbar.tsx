@@ -27,7 +27,7 @@ export default function Navbar({ onMenuClick }: Props) {
 
         <div className="flex items-center gap-2">
           <span className="hidden sm:inline text-xs text-text-muted font-terminal">
-            <span className="text-neon-cyan">root</span>@pengqixuan:~$
+            <span className="text-neon-cyan">root</span>@chenxuan:~$
           </span>
           <button
             onClick={toggle}

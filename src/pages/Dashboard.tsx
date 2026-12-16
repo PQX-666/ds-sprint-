@@ -58,7 +58,7 @@ export default function Dashboard() {
                 &gt; 大家好，我叫
               </p>
               <h1 className="text-2xl font-bold text-text-bright mb-2">
-               彭启轩 👋
+               辰轩 👋
               </h1>
               <p className="text-text-secondary text-sm leading-relaxed max-w-xl">
                 这是我结合 AI 编程设计的高效数据结构期末复习网页 App。
